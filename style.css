@@ -1,0 +1,398 @@
+:root {
+  --color-bg: #fdf8f3;
+  --color-surface: #fff;
+  --color-text: #1f3550;
+  --color-link: #3d6f9e;
+  --color-accent: #e5465a;
+  --color-line: #e8e1da;
+  --color-button: #fff;
+  --shadow-sm: 0 2px 6px rgba(31, 53, 80, 0.08);
+  --shadow-hover: 3px 4px 10px rgba(31, 53, 80, 0.35);
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 18px;
+}
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px 20px;
+}
+
+.logo {
+  margin: 16px 0 20px;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.logo__amp {
+  color: var(--color-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.type-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.filter__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.filter__btn {
+  display: block;
+  padding: 11px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background-color: var(--color-button);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  font-size: 20px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filter__btn:hover {
+  border-color: #cfc6bc;
+  background-color: #f3ede7;
+}
+
+.filter__btn--pie { order: 1; }
+.filter__btn--pastry { order: 2; }
+.filter__btn--roll { order: 3; }
+.filter__btn--cake { order: 4; }
+.filter__btn--syrnyky { order: 5; }
+.filter__btn--reset { order: 6; }
+
+.filter__plural {
+  display: none;
+}
+
+.calories {
+  display: none;
+}
+
+.type-radio--pie:checked ~ .filter .filter__btn--pie,
+.type-radio--roll:checked ~ .filter .filter__btn--roll,
+.type-radio--syrnyky:checked ~ .filter .filter__btn--syrnyky,
+.type-radio--pastry:checked ~ .filter .filter__btn--pastry,
+.type-radio--cake:checked ~ .filter .filter__btn--cake {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: #fff;
+}
+
+.type-radio:focus-visible ~ .filter .filter__btn--pie,
+.type-radio--all:focus-visible ~ .filter .filter__btn--reset {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.type-radio--pie:checked ~ .cards .card:not(.card--pie),
+.type-radio--roll:checked ~ .cards .card:not(.card--roll),
+.type-radio--syrnyky:checked ~ .cards .card:not(.card--syrnyky),
+.type-radio--pastry:checked ~ .cards .card:not(.card--pastry),
+.type-radio--cake:checked ~ .cards .card:not(.card--cake) {
+  display: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card__photo {
+  display: block;
+  width: 100%;
+  height: 275px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card__title,
+.card__calories {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.footer__contacts,
+.footer__copy {
+  margin: 0;
+}
+
+.footer__label {
+  display: block;
+}
+
+.footer__mail {
+  color: var(--color-link);
+}
+
+.footer__mail::before {
+  content: "\2709";
+  margin-right: 4px;
+  color: var(--color-text);
+}
+
+@media (min-width: 730px) {
+  .logo {
+    font-size: 50px;
+  }
+
+  .filter__btn {
+    font-size: 19px;
+  }
+
+  .filter__buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filter__btn--pie,
+  .filter__btn--pastry,
+  .filter__btn--roll,
+  .filter__btn--cake,
+  .filter__btn--syrnyky,
+  .filter__btn--reset {
+    order: 0;
+  }
+
+  .filter__plural {
+    display: inline;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card {
+    padding: 13px 13px 14px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card__photo {
+    height: 250px;
+    border-radius: 6px;
+  }
+
+  .card__title {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 12px 0 0;
+    overflow: visible;
+    clip: auto;
+    font-size: 19px;
+    white-space: normal;
+  }
+
+  .footer {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1201px) {
+  .logo {
+    font-size: 46px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr 290px;
+    grid-template-areas: "cards filter";
+    align-items: start;
+  }
+
+  .filter {
+    grid-area: filter;
+    padding: 16px 30px 26px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cards {
+    grid-area: cards;
+  }
+
+  .filter__buttons {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .filter__btn {
+    font-size: 17px;
+  }
+
+  .calories {
+    display: block;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .calories__title {
+    margin: 0 0 22px;
+    font-size: 17px;
+  }
+
+  .calories__track {
+    position: relative;
+    height: 2px;
+    margin: 0 0 26px;
+    background-color: #c9c1b8;
+  }
+
+  .calories__range {
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 38%;
+    height: 2px;
+    background-color: #4a6e91;
+  }
+
+  .calories__thumb {
+    position: absolute;
+    top: -7px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--color-text);
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  .calories__thumb--from {
+    left: 12%;
+  }
+
+  .calories__thumb--to {
+    left: 50%;
+  }
+
+  .calories__value {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    grid-template-rows: 150px 1fr;
+    column-gap: 14px;
+    min-height: 235px;
+    padding: 0 12px;
+  }
+
+  .card__photo {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 170px;
+    height: auto;
+    max-height: 130px;
+    margin-top: 12px;
+    border-radius: 4px;
+    object-fit: contain;
+    object-position: top;
+  }
+
+  .card__title {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 10px 0 0;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .card__type,
+  .card__name {
+    display: block;
+  }
+
+  .card__calories {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: auto;
+    height: auto;
+    margin: 0 -12px;
+    padding: 14px 12px 0;
+    overflow: visible;
+    clip: auto;
+    border-top: 1px solid var(--color-line);
+    font-size: 17px;
+    white-space: normal;
+  }
+
+  .footer {
+    align-items: center;
+  }
+
+  .footer__label {
+    display: inline;
+  }
+}
